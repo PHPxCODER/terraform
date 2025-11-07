@@ -1,0 +1,17 @@
+name: Terraform Format Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  terraform_fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.5
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
